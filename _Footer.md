@@ -2,11 +2,16 @@ POST /api/orphans
 
 Request Body:
 {
-  "name": "Zaina Fatayer",
-  "age": 10,
-  "education_status": "Grade 5",
-  "health_condition": "Healthy",
-  "orphanage_id": 2
+  
+"name": "Zaina Fatayer",
+  
+"age": 10,
+  
+"education_status": "Grade 5",
+  
+"health_condition": "Healthy",
+  
+"orphanage_id": 2
 }
 
 Responses:
