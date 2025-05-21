@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1> API Documentation (Selected Sections)</h1>
+<!--StartFragment--><html><head></head><body><h1> API Documentation </h1>
 <h2> /api/logistics</h2>
 
 Method | Endpoint | Description | Request Body | Success Response
