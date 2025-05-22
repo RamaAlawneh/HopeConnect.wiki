@@ -426,8 +426,7 @@ This module is responsible for managing orphanage data within the HopeConnect pl
 
 - All responses are in JSON format.  
 - Validate inputs to avoid 400 errors.  
-- Error messages are clear for easy debugging.  
-- Currently no authentication; may be added later.  
+- Error messages are clear for easy debugging.   
 - Database operations are asynchronous.  
 - Orphanage fields include: `name`, `location`, `capacity`, `needs`, and `rating`.
 
@@ -676,5 +675,5 @@ This module manages sponsorships within the HopeConnect platform. It provides en
 - Input validation is required.
 - `start_date` and `end_date` should be in ISO format (YYYY-MM-DD).
 - Sponsorships are linked to orphans via `orphan_id`.
-- No authentication yet; may be added later.
+
 
