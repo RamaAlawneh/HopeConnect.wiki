@@ -162,44 +162,78 @@ This document provides a detailed reference for all available user-related endpo
 This document provides a detailed reference for all available sponsor-related endpoints in the **HopeConnect API**, including sponsor registration, profile management, sponsorship operations, and administrative tasks.
 
 ---
+<html>
+  <body>
+    <h1>API Documentation</h1>
+    <h2>/api/sponsorships</h2>
 
-##  Register a New Sponsor
+    <table border="1" cellspacing="0" cellpadding="8">
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Description</th>
+        <th>Request Body</th>
+        <th>Success Response</th>
+      </tr>
+      <tr>
+        <td>GET</td>
+        <td>/api/sponsorships</td>
+        <td>Get all sponsorship records</td>
+        <td>—</td>
+        <td>200 OK</td>
+      </tr>
+      <tr>
+        <td>GET</td>
+        <td>/api/sponsorships/:id</td>
+        <td>Get sponsorship by ID</td>
+        <td>—</td>
+        <td>200 OK or 404</td>
+      </tr>
+      <tr>
+        <td>POST</td>
+        <td>/api/sponsorships</td>
+        <td>Create new sponsorship</td>
+        <td>{ sponsor_name, sponsor_contact, amount, start_date, end_date, status, orphan_id }</td>
+        <td>201 Created</td>
+      </tr>
+      <tr>
+        <td>PUT</td>
+        <td>/api/sponsorships/:id</td>
+        <td>Update sponsorship info</td>
+        <td>{ ...fields }</td>
+        <td>200 OK</td>
+      </tr>
+      <tr>
+        <td>DELETE</td>
+        <td>/api/sponsorships/:id</td>
+        <td>Delete sponsorship record</td>
+        <td>—</td>
+        <td>200 OK</td>
+      </tr>
+    </table>
 
-**Endpoint:** `POST /api/sponsors/register`  
-**Description:** Registers a new sponsor account.  
-**Authentication:** Not required
+    <hr>
 
-**Request Body:**
+    <h1>Testing Strategy (Selected Modules)</h1>
+    <h2>Sponsorship Module</h2>
+    <ul>
+      <li> <code inline="">GET /api/sponsorships</code> returns all sponsorships.</li>
+      <li> <code inline="">GET /api/sponsorships/3</code> returns sponsorship with ID=3.</li>
+      <li> <code inline="">GET /api/sponsorships/999</code> returns 404 if not found.</li>
+      <li> <code inline="">POST /api/sponsorships</code> with valid data creates record.</li>
+      <li> <code inline="">POST /api/sponsorships</code> with missing required fields returns 400 or 500.</li>
+      <li> <code inline="">PUT /api/sponsorships/3</code> updates sponsorship.</li>
+      <li> <code inline="">PUT /api/sponsorships/999</code> returns 404 for non-existent ID.</li>
+      <li> <code inline="">DELETE /api/sponsorships/3</code> deletes sponsorship.</li>
+      <li> <code inline="">DELETE /api/sponsorships/1000</code> returns 404 if ID not found.</li>
+      <li> Manual tested using Postman.</li>
+    </ul>
 
-| Field         | Type     | Required | Description                     |
-|---------------|----------|----------|---------------------------------|
-| `name`        | String   | Yes      | Full name of the sponsor        |
-| `email`       | String   | Yes      | Valid email address             |
-| `password`    | String   | Yes      | Minimum 6 characters            |
-| `contact`     | String   | Optional | Phone or other contact details  |
-| `address`     | String   | Optional | Sponsor's address               |
-
-**Example:**
-
-```json
-{
-  "name": "Alice Sponsor",
-  "email": "alice@example.com",
-  "password": "strongPassword123",
-  "contact": "+1234567890",
-  "address": "123 Sponsor St, City"
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <p><strong>Tools Used:</strong></p>
+    <ul>
+      <li>Postman for manual testing.</li>
+      <li>HTTP response status and body manually verified.</li>
+      <li>Test cases designed to handle valid and invalid scenarios.</li>
+    </ul>
+  </body>
+</html>
