@@ -157,83 +157,51 @@ This document provides a detailed reference for all available user-related endpo
 | `volunteer`| Limited to viewing and reporting.       |
 | `sponsor`  | Can view sponsored orphans and donate.  |
 
-# 📡 API Endpoints – Sponsors
-
-This document provides a detailed reference for all available sponsor-related endpoints in the **HopeConnect API**, including sponsor registration, profile management, sponsorship operations, and administrative tasks.
+# Orphanages Module - HopeConnect Project
 
 ---
-<html>
-  <body>
-    <h1>API Documentation</h1>
-    <h2>/api/sponsorships</h2>
 
-    <table border="1" cellspacing="0" cellpadding="8">
-      <tr>
-        <th>Method</th>
-        <th>Endpoint</th>
-        <th>Description</th>
-        <th>Request Body</th>
-        <th>Success Response</th>
-      </tr>
-      <tr>
-        <td>GET</td>
-        <td>/api/sponsorships</td>
-        <td>Get all sponsorship records</td>
-        <td>—</td>
-        <td>200 OK</td>
-      </tr>
-      <tr>
-        <td>GET</td>
-        <td>/api/sponsorships/:id</td>
-        <td>Get sponsorship by ID</td>
-        <td>—</td>
-        <td>200 OK or 404</td>
-      </tr>
-      <tr>
-        <td>POST</td>
-        <td>/api/sponsorships</td>
-        <td>Create new sponsorship</td>
-        <td>{ sponsor_name, sponsor_contact, amount, start_date, end_date, status, orphan_id }</td>
-        <td>201 Created</td>
-      </tr>
-      <tr>
-        <td>PUT</td>
-        <td>/api/sponsorships/:id</td>
-        <td>Update sponsorship info</td>
-        <td>{ ...fields }</td>
-        <td>200 OK</td>
-      </tr>
-      <tr>
-        <td>DELETE</td>
-        <td>/api/sponsorships/:id</td>
-        <td>Delete sponsorship record</td>
-        <td>—</td>
-        <td>200 OK</td>
-      </tr>
-    </table>
+## Introduction
 
-    <hr>
+This module manages orphan data within the HopeConnect platform. It provides a structured backend interface to **create, read, update, and delete orphan records**, and to retrieve orphanage information optimized for map display. The module follows a clear MVC-inspired architecture with separated layers for database access, business logic, and routing.
 
-    <h1>Testing Strategy (Selected Modules)</h1>
-    <h2>Sponsorship Module</h2>
-    <ul>
-      <li> <code inline="">GET /api/sponsorships</code> returns all sponsorships.</li>
-      <li> <code inline="">GET /api/sponsorships/3</code> returns sponsorship with ID=3.</li>
-      <li> <code inline="">GET /api/sponsorships/999</code> returns 404 if not found.</li>
-      <li> <code inline="">POST /api/sponsorships</code> with valid data creates record.</li>
-      <li> <code inline="">POST /api/sponsorships</code> with missing required fields returns 400 or 500.</li>
-      <li> <code inline="">PUT /api/sponsorships/3</code> updates sponsorship.</li>
-      <li> <code inline="">PUT /api/sponsorships/999</code> returns 404 for non-existent ID.</li>
-      <li> <code inline="">DELETE /api/sponsorships/3</code> deletes sponsorship.</li>
-      <li> <code inline="">DELETE /api/sponsorships/1000</code> returns 404 if ID not found.</li>
-      <li> Manual tested using Postman.</li>
-    </ul>
+---
 
-    <p><strong>Tools Used:</strong></p>
-    <ul>
-      <li>Postman for manual testing.</li>
-      <li>HTTP response status and body manually verified.</li>
-      <li>Test cases designed to handle valid and invalid scenarios.</li>
-    </ul>
-  </body>
-</html>
+## API Endpoints Overview
+
+| Method | Endpoint            | Description                              | Request Body                          | Success Response                         | Error Response                        |
+|--------|---------------------|------------------------------------------|-------------------------------------|------------------------------------------|-------------------------------------|
+| GET    | `/orphanages/map`   | Retrieve essential orphanage info for map display | None                                | Array of orphanages with id, name, location, needs, rating | 500 Database error                  |
+| GET    | `/orphans`          | Retrieve list of all orphans             | None                                | Array of orphan objects                   | 500 Database error                  |
+| GET    | `/orphans/:id`      | Retrieve a specific orphan by ID         | None                                | Orphan object                             | 404 Orphan not found <br> 500 DB error |
+| POST   | `/orphans`          | Create a new orphan record                | JSON with name, age, education_status, health_condition, orphanage_id | Created orphan object with new ID      | 400 Validation error <br> 500 DB error |
+| PUT    | `/orphans/:id`      | Update an existing orphan record          | JSON with updated fields             | Updated orphan object                     | 404 Orphan not found <br> 400 Validation error <br> 500 DB error |
+| DELETE | `/orphans/:id`      | Delete an orphan record by ID              | None                                | Success message                          | 404 Orphan not found <br> 500 DB error |
+
+---
+
+## API Endpoint Details
+
+### GET `/orphanages/map`
+
+- **Purpose:** Retrieve minimal orphanage details for map display.
+- **Response example:**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Hope Orphanage",
+    "location": "Gaza City",
+    "needs": "Food, Clothes",
+    "rating": 4.5
+  }
+]
+
+
+
+
+
+
+
+
