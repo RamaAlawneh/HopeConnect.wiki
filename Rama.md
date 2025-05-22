@@ -669,11 +669,119 @@ This module manages sponsorships within the HopeConnect platform. It provides en
 
 ---
 
-## Notes
+# 📄 Feedback API Documentation
 
-- All responses are in JSON format.
-- Input validation is required.
-- `start_date` and `end_date` should be in ISO format (YYYY-MM-DD).
-- Sponsorships are linked to orphans via `orphan_id`.
+## Base Route:
+```
+/api/feedback
+```
 
+---
 
+##  Endpoints
+
+### 1. Get All Feedback  
+**GET** `/api/feedback`
+
+####  Description:
+Returns a list of all submitted feedback, ordered by creation date.
+
+#### Response Example:
+```json
+[
+  {
+    "id": 1,
+    "user_name": "John Doe",
+    "email": "john@example.com",
+    "message": "Great service!",
+    "created_at": "2025-05-22T12:34:56Z"
+  },
+  {
+    "id": 2,
+    "user_name": "Jane Smith",
+    "email": "jane@example.com",
+    "message": "Please improve the UI.",
+    "created_at": "2025-05-21T10:00:00Z"
+  }
+]
+```
+
+---
+
+### 2. Get Feedback by ID  
+**GET** `/api/feedback/:id`
+
+####  Description:
+Retrieve a single feedback entry by its ID.
+
+####  Response Example (200):
+```json
+{
+  "id": 1,
+  "user_name": "John Doe",
+  "email": "john@example.com",
+  "message": "Great service!",
+  "created_at": "2025-05-22T12:34:56Z"
+}
+```
+
+#### ❌ Error Example (404):
+```json
+{
+  "message": "Feedback not found"
+}
+```
+
+---
+
+### 3. Create New Feedback  
+**POST** `/api/feedback`
+
+####  Description:
+Create a new feedback entry.
+
+####  Request Body Example:
+```json
+{
+  "user_name": "Ali",
+  "email": "ali@example.com",
+  "message": "Thank you for your support!"
+}
+```
+
+####  Success Response (201):
+```json
+{
+  "message": "Feedback submitted successfully",
+  "id": 3
+}
+```
+
+####  Error Example (400):
+```json
+{
+  "error": "All fields are required"
+}
+```
+
+---
+
+### 4. Delete Feedback by ID  
+**DELETE** `/api/feedback/:id`
+
+####  Description:
+Delete a feedback entry by its ID.
+
+####  Success Response (200):
+```json
+{
+  "message": "Feedback deleted successfully"
+}
+```
+
+####  Error Example (404):
+```json
+{
+  "message": "Feedback not found"
+}
+```
