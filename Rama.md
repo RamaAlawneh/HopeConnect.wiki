@@ -157,14 +157,6 @@ This document provides a detailed reference for all available user-related endpo
 | `volunteer`| Limited to viewing and reporting.       |
 | `sponsor`  | Can view sponsored orphans and donate.  |
 
-# Orphanages Module - HopeConnect Project
-
----
-
-## Introduction
-
-This module manages orphan data within the HopeConnect platform. It provides a structured backend interface to **create, read, update, and delete orphan records**, and to retrieve orphanage information optimized for map display. The module follows a clear MVC-inspired architecture with separated layers for database access, business logic, and routing.
-
 ---
 ## API Endpoint Details
 # Orphanages Module - HopeConnect Project
