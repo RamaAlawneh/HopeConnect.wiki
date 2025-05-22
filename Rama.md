@@ -166,69 +166,58 @@ This document provides a detailed reference for all available user-related endpo
 This module manages orphan data within the HopeConnect platform. It provides a structured backend interface to **create, read, update, and delete orphan records**, and to retrieve orphanage information optimized for map display. The module follows a clear MVC-inspired architecture with separated layers for database access, business logic, and routing.
 
 ---
-
-## API Endpoints Overview
-
-| Method | Endpoint            | Description                              | Request Body                          | Success Response                         | Error Response                        |
-|--------|---------------------|------------------------------------------|-------------------------------------|------------------------------------------|-------------------------------------|
-| GET    | `/orphanages/map`   | Retrieve essential orphanage info for map display | None                                | Array of orphanages with id, name, location, needs, rating | 500 Database error                  |
-| GET    | `/orphans`          | Retrieve list of all orphans             | None                                | Array of orphan objects                   | 500 Database error                  |
-| GET    | `/orphans/:id`      | Retrieve a specific orphan by ID         | None                                | Orphan object                             | 404 Orphan not found <br> 500 DB error |
-| POST   | `/orphans`          | Create a new orphan record                | JSON with name, age, education_status, health_condition, orphanage_id | Created orphan object with new ID      | 400 Validation error <br> 500 DB error |
-| PUT    | `/orphans/:id`      | Update an existing orphan record          | JSON with updated fields             | Updated orphan object                     | 404 Orphan not found <br> 400 Validation error <br> 500 DB error |
-| DELETE | `/orphans/:id`      | Delete an orphan record by ID              | None                                | Success message                          | 404 Orphan not found <br> 500 DB error |
-
----
-
 ## API Endpoint Details
 # Orphanages Module - HopeConnect Project
 
-Introduction
+# Introduction
 
 This module is responsible for managing orphanage data within the HopeConnect platform. It provides a structured backend interface to create, read, update, and delete orphanage records, as well as retrieve orphanage information optimized for map display.
 
-Overview
+## Overview
 
-Method: GET
-Endpoint: /orphanages
-Description: Retrieve list of all orphanages
-Request Body: None
-Success Response: Array of orphanage objects
-Error Response: 500 Database error
+- **Method:** GET  
+- **Endpoint:** `/orphanages`  
+- **Description:** Retrieve list of all orphanages  
+- **Request Body:** None  
+- **Success Response:** Array of orphanage objects  
+- **Error Response:** 500 Database error  
 
-Method: GET
-Endpoint: /orphanages/:id
-Description: Retrieve a specific orphanage by ID
-Request Body: None
-Success Response: Orphanage object
-Error Response: 404 Not found, 500 Database error
+- **Method:** GET  
+- **Endpoint:** `/orphanages/:id`  
+- **Description:** Retrieve a specific orphanage by ID  
+- **Request Body:** None  
+- **Success Response:** Orphanage object  
+- **Error Response:** 404 Not found, 500 Database error  
 
-Method: POST
-Endpoint: /orphanages
-Description: Create a new orphanage record
-Request Body: JSON with required fields
-Success Response: Created orphanage object with new ID
-Error Response: 400 Validation error, 500 Database error
+- **Method:** POST  
+- **Endpoint:** `/orphanages`  
+- **Description:** Create a new orphanage record  
+- **Request Body:** JSON with required fields  
+- **Success Response:** Created orphanage object with new ID  
+- **Error Response:** 400 Validation error, 500 Database error  
 
-Method: PUT
-Endpoint: /orphanages/:id
-Description: Update an existing orphanage record
-Request Body: JSON with updated fields
-Success Response: Updated orphanage object
-Error Response: 404 Not found, 400 Validation error, 500 Database error
+- **Method:** PUT  
+- **Endpoint:** `/orphanages/:id`  
+- **Description:** Update an existing orphanage record  
+- **Request Body:** JSON with updated fields  
+- **Success Response:** Updated orphanage object  
+- **Error Response:** 404 Not found, 400 Validation error, 500 Database error  
 
-Method: DELETE
-Endpoint: /orphanages/:id
-Description: Delete an orphanage record by ID
-Request Body: None
-Success Response: Success message
-Error Response: 404 Not found, 500 Database error
+- **Method:** DELETE  
+- **Endpoint:** `/orphanages/:id`  
+- **Description:** Delete an orphanage record by ID  
+- **Request Body:** None  
+- **Success Response:** Success message  
+- **Error Response:** 404 Not found, 500 Database error  
 
-API Endpoint Details
+## API Endpoint Details
 
-GET /orphanages
-Purpose: Retrieve all orphanages
-Response example:
+### GET /orphanages
+
+- **Purpose:** Retrieve all orphanages  
+- **Response example:**
+
+```json
 [
   {
     "id": 1,
@@ -247,17 +236,24 @@ Response example:
     "rating": 4.2
   }
 ]
+```
 
-Error response example (500):
+- **Error response example (500):**
+
+```json
 {
   "message": "Internal server error"
 }
+```
 
-GET /orphanages/:id
-Purpose: Retrieve specific orphanage by ID
-Request parameters:
-- id (integer): ID of the orphanage
-Response example (200):
+### GET /orphanages/:id
+
+- **Purpose:** Retrieve specific orphanage by ID  
+- **Request parameters:**  
+  - `id` (integer): ID of the orphanage  
+- **Response example (200):**
+
+```json
 {
   "id": 1,
   "name": "Hope Orphanage",
@@ -266,18 +262,30 @@ Response example (200):
   "needs": "Food, Clothes",
   "rating": 4.5
 }
-Error response example (404):
+```
+
+- **Error response example (404):**
+
+```json
 {
   "message": "Orphanage not found"
 }
-Error response example (500):
+```
+
+- **Error response example (500):**
+
+```json
 {
   "message": "Internal server error"
 }
+```
 
-POST /orphanages
-Purpose: Create new orphanage record
-Request body example:
+### POST /orphanages
+
+- **Purpose:** Create new orphanage record  
+- **Request body example:**
+
+```json
 {
   "name": "New Dawn Orphanage",
   "location": "Khan Yunis",
@@ -285,7 +293,11 @@ Request body example:
   "needs": "Medicines, Food",
   "rating": 4.0
 }
-Response example (201):
+```
+
+- **Response example (201):**
+
+```json
 {
   "id": 3,
   "name": "New Dawn Orphanage",
@@ -294,20 +306,32 @@ Response example (201):
   "needs": "Medicines, Food",
   "rating": 4.0
 }
-Error response example (400):
+```
+
+- **Error response example (400):**
+
+```json
 {
   "message": "Invalid input data"
 }
-Error response example (500):
+```
+
+- **Error response example (500):**
+
+```json
 {
   "message": "Internal server error"
 }
+```
 
-PUT /orphanages/:id
-Purpose: Update existing orphanage record
-Request parameters:
-- id (integer): Orphanage ID to update
-Request body example:
+### PUT /orphanages/:id
+
+- **Purpose:** Update existing orphanage record  
+- **Request parameters:**  
+  - `id` (integer): Orphanage ID to update  
+- **Request body example:**
+
+```json
 {
   "name": "Hope Orphanage Updated",
   "location": "Gaza City",
@@ -315,7 +339,11 @@ Request body example:
   "needs": "Food, Clothes, Books",
   "rating": 4.6
 }
-Response example (200):
+```
+
+- **Response example (200):**
+
+```json
 {
   "id": 1,
   "name": "Hope Orphanage Updated",
@@ -324,138 +352,89 @@ Response example (200):
   "needs": "Food, Clothes, Books",
   "rating": 4.6
 }
-Error response example (400):
+```
+
+- **Error response example (400):**
+
+```json
 {
   "message": "Invalid input data"
 }
-Error response example (404):
+```
+
+- **Error response example (404):**
+
+```json
 {
   "message": "Orphanage not found"
 }
-Error response example (500):
+```
+
+- **Error response example (500):**
+
+```json
 {
   "message": "Internal server error"
 }
+```
 
-DELETE /orphanages/:id
-Purpose: Delete orphanage record by ID
-Request parameters:
-- id (integer): Orphanage ID to delete
-Response example (200):
+### DELETE /orphanages/:id
+
+- **Purpose:** Delete orphanage record by ID  
+- **Request parameters:**  
+  - `id` (integer): Orphanage ID to delete  
+- **Response example (200):**
+
+```json
 {
   "message": "Orphanage deleted successfully."
 }
-Error response example (404):
+```
+
+- **Error response example (404):**
+
+```json
 {
   "message": "Orphanage not found"
 }
-Error response example (500):
+```
+
+- **Error response example (500):**
+
+```json
 {
   "message": "Internal server error"
 }
+```
 
-Test Cases Summary
+## Test Cases Summary
 
-Test ID: TC1
-Description: Get all orphanages
-Endpoint: /orphanages
-Method: GET
-Input: None
-Expected Status: 200
-Expected Output: JSON array of orphanages
+| Test ID | Description                      | Endpoint           | Method | Input            | Expected Status | Expected Output                    |
+|---------|--------------------------------|--------------------|--------|------------------|-----------------|----------------------------------|
+| TC1     | Get all orphanages              | /orphanages        | GET    | None             | 200             | JSON array of orphanages          |
+| TC2     | Get orphanage by valid ID       | /orphanages/1      | GET    | None             | 200             | Orphanage object                  |
+| TC3     | Get orphanage by invalid ID     | /orphanages/999    | GET    | None             | 404             | `{ "message": "Orphanage not found" }` |
+| TC4     | Create orphanage with valid data| /orphanages        | POST   | Valid JSON       | 201             | Created orphanage object          |
+| TC5     | Create orphanage with invalid data | /orphanages     | POST   | Invalid/missing  | 400             | `{ "message": "Invalid input data" }`  |
+| TC6     | Update orphanage with valid data| /orphanages/1      | PUT    | Valid JSON       | 200             | Updated orphanage object          |
+| TC7     | Update orphanage invalid ID     | /orphanages/999    | PUT    | Valid JSON       | 404             | `{ "message": "Orphanage not found" }` |
+| TC8     | Delete orphanage valid ID       | /orphanages/1      | DELETE | None             | 200             | `{ "message": "Orphanage deleted successfully." }` |
+| TC9     | Delete orphanage invalid ID     | /orphanages/999    | DELETE | None             | 404             | `{ "message": "Orphanage not found" }` |
+| TC10    | Database failure on any endpoint| Any                | Any    | Any              | 500             | `{ "message": "Internal server error" }` |
 
-Test ID: TC2
-Description: Get orphanage by valid ID
-Endpoint: /orphanages/1
-Method: GET
-Input: None
-Expected Status: 200
-Expected Output: Orphanage object
+## HTTP Status Codes Summary
 
-Test ID: TC3
-Description: Get orphanage by invalid ID
-Endpoint: /orphanages/999
-Method: GET
-Input: None
-Expected Status: 404
-Expected Output: { "message": "Orphanage not found" }
+- **200** - Successful request  
+- **201** - Resource created successfully  
+- **400** - Bad request (validation error)  
+- **404** - Resource not found  
+- **500** - Internal server error  
 
-Test ID: TC4
-Description: Create orphanage with valid data
-Endpoint: /orphanages
-Method: POST
-Input: Valid orphanage JSON
-Expected Status: 201
-Expected Output: Created orphanage object
+## Notes
 
-Test ID: TC5
-Description: Create orphanage with invalid data
-Endpoint: /orphanages
-Method: POST
-Input: Invalid or missing fields
-Expected Status: 400
-Expected Output: { "message": "Invalid input data" }
-
-Test ID: TC6
-Description: Update orphanage with valid data
-Endpoint: /orphanages/1
-Method: PUT
-Input: Valid updated orphanage JSON
-Expected Status: 200
-Expected Output: Updated orphanage object
-
-Test ID: TC7
-Description: Update orphanage invalid ID
-Endpoint: /orphanages/999
-Method: PUT
-Input: Valid JSON
-Expected Status: 404
-Expected Output: { "message": "Orphanage not found" }
-
-Test ID: TC8
-Description: Delete orphanage valid ID
-Endpoint: /orphanages/1
-Method: DELETE
-Input: None
-Expected Status: 200
-Expected Output: { "message": "Orphanage deleted successfully." }
-
-Test ID: TC9
-Description: Delete orphanage invalid ID
-Endpoint: /orphanages/999
-Method: DELETE
-Input: None
-Expected Status: 404
-Expected Output: { "message": "Orphanage not found" }
-
-Test ID: TC10
-Description: Database failure on orphanage endpoint
-Endpoint: Any
-Method: Any
-Input: Any
-Expected Status: 500
-Expected Output: { "message": "Internal server error" }
-
-HTTP Status Codes Summary
-
-200 - Successful request
-201 - Resource created successfully
-400 - Bad request (validation error)
-404 - Resource not found
-500 - Internal server error
-
-Notes
-
-- All responses are in JSON format.
-- Validate inputs to avoid 400 errors.
-- Error messages are clear for easy debugging.
-- Currently no authentication; may be added later.
-- Database operations are asynchronous.
-- Orphanage fields include: name, location, capacity, needs, and rating.
-
-
-
-
-
-
-
+- All responses are in JSON format.  
+- Validate inputs to avoid 400 errors.  
+- Error messages are clear for easy debugging.  
+- Currently no authentication; may be added later.  
+- Database operations are asynchronous.  
+- Orphanage fields include: `name`, `location`, `capacity`, `needs`, and `rating`.
