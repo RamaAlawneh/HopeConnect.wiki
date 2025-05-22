@@ -190,11 +190,6 @@ This document provides a detailed reference for all available sponsor-related en
   "address": "123 Sponsor St, City"
 }
 
-Responses:
-201 Created: Sponsor registered successfully, returns JWT token.
-400 Bad Request: Invalid or missing input.
-500 Internal Server Error: Server error.
-
 
 
 
