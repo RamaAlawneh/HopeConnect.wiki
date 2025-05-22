@@ -157,4 +157,54 @@ This document provides a detailed reference for all available user-related endpo
 | `volunteer`| Limited to viewing and reporting.       |
 | `sponsor`  | Can view sponsored orphans and donate.  |
 
-> **Note:** Permission-based access is enforced via middleware using the JWT token provided at login.
+# 📡 API Endpoints – Sponsors
+
+This document provides a detailed reference for all available sponsor-related endpoints in the **HopeConnect API**, including sponsor registration, profile management, sponsorship operations, and administrative tasks.
+
+---
+
+##  Register a New Sponsor
+
+**Endpoint:** `POST /api/sponsors/register`  
+**Description:** Registers a new sponsor account.  
+**Authentication:** Not required
+
+**Request Body:**
+
+| Field         | Type     | Required | Description                     |
+|---------------|----------|----------|---------------------------------|
+| `name`        | String   | Yes      | Full name of the sponsor        |
+| `email`       | String   | Yes      | Valid email address             |
+| `password`    | String   | Yes      | Minimum 6 characters            |
+| `contact`     | String   | Optional | Phone or other contact details  |
+| `address`     | String   | Optional | Sponsor's address               |
+
+**Example:**
+
+```json
+{
+  "name": "Alice Sponsor",
+  "email": "alice@example.com",
+  "password": "strongPassword123",
+  "contact": "+1234567890",
+  "address": "123 Sponsor St, City"
+}
+
+Responses:
+201 Created: Sponsor registered successfully, returns JWT token.
+400 Bad Request: Invalid or missing input.
+500 Internal Server Error: Server error.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
