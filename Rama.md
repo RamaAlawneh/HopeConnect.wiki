@@ -430,3 +430,251 @@ This module is responsible for managing orphanage data within the HopeConnect pl
 - Currently no authentication; may be added later.  
 - Database operations are asynchronous.  
 - Orphanage fields include: `name`, `location`, `capacity`, `needs`, and `rating`.
+
+
+---
+
+# Sponsorship API Documentation
+
+## Introduction
+
+This module manages sponsorships within the HopeConnect platform. It provides endpoints to create, retrieve, update, and delete sponsorship records linked to orphans.
+
+---
+
+## Overview
+
+### GET /sponsorships
+- **Description**: Retrieve a list of all sponsorships.
+- **Request Body**: None
+- **Success Response**: Array of sponsorship objects
+- **Error Response**: 500 Internal server error
+
+### GET /sponsorships/:id
+- **Description**: Retrieve a specific sponsorship by ID.
+- **Request Body**: None
+- **Success Response**: Sponsorship object
+- **Error Response**: 404 Not found, 500 Internal server error
+
+### POST /sponsorships
+- **Description**: Create a new sponsorship record.
+- **Request Body**: JSON with required fields
+- **Success Response**: Created sponsorship object
+- **Error Response**: 400 Validation error, 500 Internal server error
+
+### PUT /sponsorships/:id
+- **Description**: Update an existing sponsorship record.
+- **Request Body**: JSON with updated fields
+- **Success Response**: Updated sponsorship object
+- **Error Response**: 404 Not found, 400 Validation error, 500 Internal server error
+
+### DELETE /sponsorships/:id
+- **Description**: Delete a sponsorship record by ID.
+- **Request Body**: None
+- **Success Response**: Success message
+- **Error Response**: 404 Not found, 500 Internal server error
+
+---
+
+## API Endpoint Details
+
+### GET /sponsorships
+
+**Response example**:
+```json
+[
+  {
+    "id": 1,
+    "sponsor_name": "John Doe",
+    "sponsor_contact": "john@example.com",
+    "amount": 100,
+    "start_date": "2024-01-01",
+    "end_date": "2024-12-31",
+    "status": "active",
+    "orphan_id": 2
+  }
+]
+```
+
+**Error response example (500)**:
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+---
+
+### GET /sponsorships/:id
+
+**Response example (200)**:
+```json
+{
+  "id": 1,
+  "sponsor_name": "John Doe",
+  "sponsor_contact": "john@example.com",
+  "amount": 100,
+  "start_date": "2024-01-01",
+  "end_date": "2024-12-31",
+  "status": "active",
+  "orphan_id": 2
+}
+```
+
+**Error response example (404)**:
+```json
+{
+  "message": "Sponsorship not found"
+}
+```
+
+**Error response example (500)**:
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+---
+
+### POST /sponsorships
+
+**Request body example**:
+```json
+{
+  "sponsor_name": "Alice Smith",
+  "sponsor_contact": "alice@example.com",
+  "amount": 200,
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
+  "status": "pending",
+  "orphan_id": 5
+}
+```
+
+**Response example (201)**:
+```json
+{
+  "id": 2,
+  "sponsor_name": "Alice Smith",
+  "sponsor_contact": "alice@example.com",
+  "amount": 200,
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
+  "status": "pending",
+  "orphan_id": 5
+}
+```
+
+**Error response example (400)**:
+```json
+{
+  "message": "Invalid input data"
+}
+```
+
+**Error response example (500)**:
+```json
+{
+  "message": "Internal server error"
+}
+```
+
+---
+
+### PUT /sponsorships/:id
+
+**Request body example**:
+```json
+{
+  "sponsor_name": "Alice Smith Updated",
+  "sponsor_contact": "alice_new@example.com",
+  "amount": 250,
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
+  "status": "active",
+  "orphan_id": 5
+}
+```
+
+**Response example (200)**:
+```json
+{
+  "id": 2,
+  "sponsor_name": "Alice Smith Updated",
+  "sponsor_contact": "alice_new@example.com",
+  "amount": 250,
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
+  "status": "active",
+  "orphan_id": 5
+}
+```
+
+**Error response examples**:
+```json
+{ "message": "Invalid input data" }
+```
+```json
+{ "message": "Sponsorship not found" }
+```
+```json
+{ "message": "Internal server error" }
+```
+
+---
+
+### DELETE /sponsorships/:id
+
+**Response example (200)**:
+```json
+{
+  "message": "Sponsorship deleted successfully."
+}
+```
+
+**Error response examples**:
+```json
+{ "message": "Sponsorship not found" }
+```
+```json
+{ "message": "Internal server error" }
+```
+
+---
+
+## Test Cases Summary
+
+| Test ID | Description | Method | Endpoint | Input | Expected Status | Expected Output |
+|--------|-------------|--------|----------|--------|------------------|------------------|
+| TC1 | Get all sponsorships | GET | /sponsorships | None | 200 | Array of sponsorships |
+| TC2 | Get sponsorship by valid ID | GET | /sponsorships/1 | None | 200 | Sponsorship object |
+| TC3 | Get sponsorship by invalid ID | GET | /sponsorships/999 | None | 404 | `{ "message": "Sponsorship not found" }` |
+| TC4 | Create sponsorship with valid data | POST | /sponsorships | Valid JSON | 201 | Created sponsorship |
+| TC5 | Create sponsorship with invalid data | POST | /sponsorships | Invalid JSON | 400 | `{ "message": "Invalid input data" }` |
+| TC6 | Update sponsorship with valid data | PUT | /sponsorships/1 | Valid JSON | 200 | Updated sponsorship |
+| TC7 | Update sponsorship invalid ID | PUT | /sponsorships/999 | Valid JSON | 404 | `{ "message": "Sponsorship not found" }` |
+| TC8 | Delete sponsorship valid ID | DELETE | /sponsorships/1 | None | 200 | `{ "message": "Sponsorship deleted successfully." }` |
+| TC9 | Delete sponsorship invalid ID | DELETE | /sponsorships/999 | None | 404 | `{ "message": "Sponsorship not found" }` |
+| TC10 | Database failure | Any | Any | Any | 500 | `{ "message": "Internal server error" }` |
+
+---
+
+## HTTP Status Codes Summary
+
+- `200` - Successful request
+- `201` - Resource created
+- `400` - Bad request (validation error)
+- `404` - Resource not found
+- `500` - Internal server error
+
+---
+
+## Notes
+
+- All responses are in JSON format.
+- Input validation is required.
+- `start_date` and `end_date` should be in ISO format (YYYY-MM-DD).
+- Sponsorships are linked to orphans via `orphan_id`.
+- No authentication yet; may be added later.
+
