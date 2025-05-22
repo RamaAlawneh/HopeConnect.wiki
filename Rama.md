@@ -1,96 +1,160 @@
-API Endpoints – Users
-This section describes the available endpoints for managing users, including registration, authentication, retrieval, update, and deletion.
+# 📡 API Endpoints – Users
 
- POST /api/users/register
-Description: Register a new user (Admin, Volunteer, Sponsor)
+This document provides a detailed reference for all available user-related endpoints in the **HopeConnect API**, including registration, login, profile management, and administrative operations.
 
-🔸 Request Body:
-json
-Copy
-Edit
+---
+
+## 🔐 Register a New User
+
+**Endpoint:** `POST /api/users/register`  
+**Description:** Registers a new user (can be an admin, volunteer, or sponsor).  
+**Authentication:** ❌ Not required
+
+**Request Body:**
+
+| Field         | Type     | Required | Description                              |
+|---------------|----------|----------|------------------------------------------|
+| `name`        | String   | Yes      | Full name of the user                    |
+| `email`       | String   | Yes      | Valid email address                      |
+| `role`        | String   | Yes      | One of: `admin`, `volunteer`, `sponsor` |
+| `password`    | String   | Yes      | Minimum 6 characters                     |
+| `permissions` | Array    | Optional | List of allowed actions (for admins)     |
+
+**Example:**
+
+```json
 {
   "name": "John Doe",
   "email": "john@example.com",
   "role": "admin",
-  "password": "your_password",
+  "password": "securePassword123",
   "permissions": ["create_user", "delete_user"]
 }
-🔹 Validation Rules:
-name: required, minimum 3 characters
+```
 
-email: required, must be a valid email
+**Responses:**
 
-role: required, must be one of admin, volunteer, sponsor
+- `201 Created`: User registered successfully, returns JWT token.
+- `400 Bad Request`: Invalid or missing input.
+- `500 Internal Server Error`: Server error.
 
-password: required, minimum 6 characters
+---
 
-✅ Authentication:
-Not required
+## 🔑 Login a User
 
-🔁 Response:
-201 Created with JWT token
+**Endpoint:** `POST /api/users/login`  
+**Description:** Authenticates a user and returns a JWT token.  
+**Authentication:** ❌ Not required
 
-400 Bad Request if validation fails
+**Request Body:**
 
-500 Internal Server Error on server issues
+| Field      | Type   | Required |
+|------------|--------|----------|
+| `email`    | String | Yes      |
+| `password` | String | Yes      |
 
- GET /api/users/me
-Description: Get the currently authenticated user
+**Example:**
 
-✅ Authentication:
-Required (JWT token)
-
-🔁 Response:
-200 OK with user data
-
-401 Unauthorized if token is missing or invalid
-
- GET /api/users/:id
-Description: Get a user by their ID
-
-✅ Authentication:
-Required
-
-🔁 Response:
-200 OK with user data
-
-404 Not Found if user doesn't exist
-
-500 Internal Server Error on server issues
-
-PUT /api/users/:id
-Description: Update user details by ID
-
-✅ Authentication:
-Required
- Requires permission: update_user
-
-🔸 Request Body:
-json
-Copy
-Edit
+```json
 {
-  "name": "Updated Name",
-  "email": "updated@example.com",
-  "role": "volunteer",
-  "permissions": ["read_reports", "edit_profile"]
+  "email": "john@example.com",
+  "password": "securePassword123"
 }
-🔁 Response:
-200 OK on successful update
+```
 
-400 Bad Request if validation fails
+**Responses:**
 
-500 Internal Server Error on failure
+- `200 OK`: Login successful, returns token.
+- `401 Unauthorized`: Invalid credentials.
 
- DELETE /api/users/:id
-Description: Delete a user by ID
+---
 
-✅ Authentication:
-Required
- Requires Admin Role
+## 👤 Get Current User
 
-🔁 Response:
-200 OK on successful deletion
+**Endpoint:** `GET /api/users/me`  
+**Description:** Returns information about the currently authenticated user.  
+**Authentication:** ✅ Required
 
-500 Internal Server Error on failure
+**Responses:**
 
+- `200 OK`: Returns user data.
+- `401 Unauthorized`: Missing or invalid token.
+
+---
+
+## 🔍 Get User by ID
+
+**Endpoint:** `GET /api/users/:id`  
+**Description:** Retrieve a specific user's information by ID.  
+**Authentication:** ✅ Required
+
+**Parameters:**
+
+- `:id` – The user's unique identifier.
+
+**Responses:**
+
+- `200 OK`: Returns user data.
+- `404 Not Found`: No user with the given ID.
+- `500 Internal Server Error`: Error retrieving user.
+
+---
+
+## ✏️ Update User by ID
+
+**Endpoint:** `PUT /api/users/:id`  
+**Description:** Updates an existing user's details.  
+**Authentication:** ✅ Required  
+🔒 Requires `update_user` permission
+
+**Request Body:**
+
+| Field         | Type     | Required | Description                    |
+|---------------|----------|----------|--------------------------------|
+| `name`        | String   | Optional | New name                       |
+| `email`       | String   | Optional | New email                      |
+| `role`        | String   | Optional | admin, volunteer, or sponsor   |
+| `permissions` | Array    | Optional | New permission list            |
+
+**Example:**
+
+```json
+{
+  "name": "Jane Doe",
+  "role": "volunteer"
+}
+```
+
+**Responses:**
+
+- `200 OK`: Update successful.
+- `400 Bad Request`: Invalid input.
+- `403 Forbidden`: No permission.
+- `500 Internal Server Error`: Server error.
+
+---
+
+## 🗑️ Delete User by ID
+
+**Endpoint:** `DELETE /api/users/:id`  
+**Description:** Deletes a user account by their ID.  
+**Authentication:** ✅ Required  
+🔒 Only Admins
+
+**Responses:**
+
+- `200 OK`: User deleted successfully.
+- `403 Forbidden`: Only admins can delete.
+- `500 Internal Server Error`: Failed deletion.
+
+---
+
+## 🛡️ Permissions & Roles
+
+| Role       | Description                             |
+|------------|-----------------------------------------|
+| `admin`    | Full access, including user management. |
+| `volunteer`| Limited to viewing and reporting.       |
+| `sponsor`  | Can view sponsored orphans and donate.  |
+
+> **Note:** Permission-based access is enforced via middleware using the JWT token provided at login.
