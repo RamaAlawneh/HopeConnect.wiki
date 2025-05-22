@@ -4,11 +4,11 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 🔐 Register a New User
+## Register a New User
 
 **Endpoint:** `POST /api/users/register`  
 **Description:** Registers a new user (can be an admin, volunteer, or sponsor).  
-**Authentication:** ❌ Not required
+**Authentication:**  Not required
 
 **Request Body:**
 
@@ -40,11 +40,11 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 🔑 Login a User
+##  Login a User
 
 **Endpoint:** `POST /api/users/login`  
 **Description:** Authenticates a user and returns a JWT token.  
-**Authentication:** ❌ Not required
+**Authentication:**  Not required
 
 **Request Body:**
 
@@ -69,11 +69,11 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 👤 Get Current User
+##  Get Current User
 
 **Endpoint:** `GET /api/users/me`  
 **Description:** Returns information about the currently authenticated user.  
-**Authentication:** ✅ Required
+**Authentication:**  Required
 
 **Responses:**
 
@@ -82,11 +82,11 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 🔍 Get User by ID
+##  Get User by ID
 
 **Endpoint:** `GET /api/users/:id`  
 **Description:** Retrieve a specific user's information by ID.  
-**Authentication:** ✅ Required
+**Authentication:**  Required
 
 **Parameters:**
 
@@ -100,12 +100,12 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## ✏️ Update User by ID
+##  Update User by ID
 
 **Endpoint:** `PUT /api/users/:id`  
 **Description:** Updates an existing user's details.  
-**Authentication:** ✅ Required  
-🔒 Requires `update_user` permission
+**Authentication:**  Required  
+ Requires `update_user` permission
 
 **Request Body:**
 
@@ -134,12 +134,12 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 🗑️ Delete User by ID
+##  Delete User by ID
 
 **Endpoint:** `DELETE /api/users/:id`  
 **Description:** Deletes a user account by their ID.  
-**Authentication:** ✅ Required  
-🔒 Only Admins
+**Authentication:**  Required  
+ Only Admins
 
 **Responses:**
 
@@ -149,7 +149,7 @@ This document provides a detailed reference for all available user-related endpo
 
 ---
 
-## 🛡️ Permissions & Roles
+##  Permissions & Roles
 
 | Role       | Description                             |
 |------------|-----------------------------------------|
