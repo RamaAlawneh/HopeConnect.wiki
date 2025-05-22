@@ -11,3 +11,5 @@
 | POST       | `/api/orphan`        | Create new orphan         | `{ name, age, education_status, health_condition, orphanage_id }`               | 201 Created or 400 Bad Request|
 | PUT        | `/api/orphan/:id`    | Update orphan             | `{ name, age, education_status, health_condition }`                              | 200 OK or 400/404             |
 | DELETE     | `/api/orphan/:id`    | Delete orphan             | —                                                                                | 200 OK or 404 Not Found       |
+
+
